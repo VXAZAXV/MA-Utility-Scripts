@@ -146,15 +146,3 @@ function Decrypt([String] $encrypted)
 
 	return $null;	
 }
-
-
-# For Later Automation
-$Decrypted = Decrypt "Base64";
-if($Decrypted -ne $null)
-{
-	$Otp = [System.IO.File]::Create("./otp.data");
-	$Otp.Write($Decrypted, 0, $Decrypted.Length);
-	$Otp.Close();
-	$Otp.Dispose();
-	$Otp = $null;
-}
